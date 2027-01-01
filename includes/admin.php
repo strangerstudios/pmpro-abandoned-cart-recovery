@@ -25,6 +25,25 @@ function pmproacr_admin_add_page() {
 add_action( 'admin_menu', 'pmproacr_admin_add_page' );
 
 /**
+ * Add a link to the plugin action links.
+ *
+ * @since TBD
+ *
+ * @param array $links The existing plugin action links.
+ * @return array The updated plugin action links.
+ */
+function pmproacr_plugin_action_links( $links ) {
+	if ( defined( 'PMPRO_VERSION' ) && current_user_can( 'manage_options' ) ) {
+		$new_links = array(
+			'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-acr' ) ) . '">' . esc_html__( 'View Recovery Attempts', 'pmpro-abandoned-cart-recovery' ) . '</a>',
+		);
+		$links = array_merge( $new_links, $links );
+	}
+	return $links;
+}
+add_filter( 'plugin_action_links_' . PMPROACR_BASENAME, 'pmproacr_plugin_action_links' );
+
+/**
  * Display the Abandoned Cart Recovery settings page.
  *
  * @since 0.1
